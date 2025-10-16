@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+ <!-- favicon (keep path or replace with your actual file) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Profile card component — Zainab</title>
+
+ 
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background-color: hsl(210, 36%, 96%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      margin:0;
+    }
+    .card{
+      background:#fff;
+      border-radius:15px;
+      width:320px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+      text-align:center;
+      overflow:hidden;
+    }
+    .top{
+      background:hsl(228, 45%, 44%);
+      height:100px;
+    }
+    .avatar{
+      width:80px;
+      height:80px;
+      border-radius:50%;
+      border:4px solid #fff;
+      margin-top:-40px;
+    }
+    h2{margin:10px 0 0;font-size:20px;}
+    p{color:hsl(0,0%,50%);margin:5px 0;}
+    .stats{
+      display:flex;
+      justify-content:space-around;
+      padding:15px 0;
+      border-top:1px solid #eee;
+      margin-top:10px;
+    }
+    .stats div{font-size:14px;}
+    button{
+      background:hsl(228, 45%, 44%);
+      color:white;
+      border:none;
+      padding:8px 20px;
+      border-radius:8px;
+      cursor:pointer;
+      margin:10px 0;
+    }
+    button.following{
+      background:#eee;
+      color:hsl(228, 45%, 44%);
+    }
+    .attribution{
+      font-size:11px;
+      text-align:center;
+      margin-bottom:10px;
+      color:hsl(228, 12%, 45%);
+    }
+    .attribution a{color:hsl(228, 45%, 44%);}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top"></div>
+    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop" class="avatar" alt="Victor Crest">
+    <h2>Victor Crest <span style="color:hsl(0,0%,50%);font-size:14px;">26</span></h2>
+    <p>London</p>
+
+    <button id="followBtn">Follow</button>
+
+    <div class="stats">
+      <div><strong id="followers">80K</strong><br>Followers</div>
+      <div><strong>803K</strong><br>Likes</div>
+      <div><strong>1.4K</strong><br>Photos</div>
+    </div>
+
+    <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Zainab</a>.
+    </div>
+  </div>
+
+  <script>
+    // Simple JS: toggle follow/unfollow
+    const followBtn = document.getElementById('followBtn');
+    const followers = document.getElementById('followers');
+    let following = false;
+
+    followBtn.addEventListener('click', () => {
+      following = !following;
+      if (following) {
+        followBtn.textContent = 'Following';
+        followBtn.classList.add('following');
+        followers.textContent = '80.1K';
+      } else {
+        followBtn.textContent = 'Follow';
+        followBtn.classList.remove('following');
+        followers.textContent = '80K';
+      }
+    });
+  </script>
+</body>
+</html>
